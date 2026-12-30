@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import com.example.coupon.exception.CouponSoldOutException;
 
 @Entity
 @Getter
@@ -28,4 +29,11 @@ public class Coupon {
 		this.totalQuantity = totalQuantity;
 	}
 
+	// 쿠폰 1장 발급. 총량 넘으면 CouponSoldOutException
+	public void issue() {
+		if (issuedQuantity >= totalQuantity) {
+			throw new CouponSoldOutException();
+		}
+		issuedQuantity++;
+	}
 }
