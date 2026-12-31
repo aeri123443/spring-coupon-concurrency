@@ -1,6 +1,8 @@
 package com.example.coupon.controller;
 
-import com.example.coupon.service.NoLockCouponService;
+// import com.example.coupon.service.NoLockCouponService;
+import com.example.coupon.service.PessimisticLockCouponService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class CouponController {
 
-	private final NoLockCouponService couponService;
+	private final PessimisticLockCouponService couponService;
 
 	@PostMapping("/{couponId}/issue")
 	@ResponseStatus(HttpStatus.CREATED)
